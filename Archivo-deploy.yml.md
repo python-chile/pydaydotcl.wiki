@@ -1,4 +1,7 @@
-# Explicación de archivo YAML para integrar CI/CD de repo pydaydotcl y servidor.
+# Explicación de archivo YAML CI/CD.
 
-## Ubicación
+### Nombre
+deploy.yml
+
+### Ubicación
 ./.github/workflow/deploy.yml
