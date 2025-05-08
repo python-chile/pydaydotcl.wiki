@@ -60,10 +60,10 @@ Las variables mismo caso que el anterior, son secrets.
 
 En **script** se define la ejecución que se realiza en el lado del servidor:
 
-- **export NVM_DIR="$HOME/.nvm" & source "$NVM_DIR/nvm.sh"**: Exporta variable y recarga la shell actual para poder ocupar nvm.
-- **nvm use 22**: Indica ocupar la versión node 22.
-- **pm2 delete pydaydotcl || true**: elimina app _pydaydotcl_ de forma forzada.
-- **pm2 start npm --name "pydaydotcl" -- start**: Inicia la app __pydaydotcl__.
+- `export NVM_DIR="$HOME/.nvm" & source "$NVM_DIR/nvm.sh"`: Exporta variable y recarga la shell actual para poder ocupar nvm.
+- `nvm use 22`: Indica ocupar la versión node 22.
+- `pm2 delete pydaydotcl || true`: elimina app _pydaydotcl_ de forma forzada.
+- `pm2 start npm --name "pydaydotcl" -- start`: Inicia la app __pydaydotcl__.
 
 ### Nuevo step
 
@@ -73,9 +73,15 @@ Procurar siempre agregar la key **name** para tener el contexto de qué se ejecu
 
 Para buscar más actions visitar la siguiente [docu oficial](https://github.com/actions).
 
-## Servidor
+## Arranque en Servidor
 
-Tener en consideración que el servidor está ambientado solamente con NVM, Node v22.x y con PM2.
+Está configurado **PM2** para que ante cualquier cambio del código o problemas con el servidor, la aplicación se reinicie y siempre esté funcionando. Ante cualquier extensión o modificación de PM2 para un mejor uso de la app, se debe hacer en el lado del servidor.
+
+Solamente los usuarios autorizados y con los permisos necesarios pueden modificar la configuración de PM2.
+
+## Consideraciones lado Servidor
+
+Tener en consideración que el servidor está ambientado solamente con NVM, Node v22.x y con PM2. Cualquier tecnología que se vaya a ocupar verificar que exista en el servidor sin errores con su correspondiente versión.
 
 PM2 es un administrador para las aplicaciones SSR, ideal para el caso de pydaydotcl.
 
