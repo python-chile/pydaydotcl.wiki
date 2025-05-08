@@ -4,6 +4,14 @@
 
 Se detalla temas puntuales del archivo YAML de forma simple, no se busca explicar desde cero, solamente lo esencial para agregar funcionalidades al pipeline.
 
+### Dónde visualizar github actions
+
+En menú principal del repositorio, en el apartado **actions** se tiene la vista general de todos los pipelines que se ejecutan. Se puede acceder a cada uno de estos para ver en detalle qué ejecuiones realizan más sus respectivos logs.
+
+Se puede obtener detalles de variables, errores, rutas, entre otras cosas útiles para monitorear un pipeline.
+
+Cada pipeline cuenta con **steps** que son los escenarios donde ocurre un __conjunto de ejecuciones__. Cada step se le puede otorgar un nombre único además de especificar qué ejecuciones debe realizar. De referencia se puede tener la ejecución de comandos para un SO, en este caso los comandos se __agrupan__ dentro de un __contexto__ que serían los **steps**.
+
 ### Nombre archivo
 
 deploy.yml
@@ -32,13 +40,13 @@ Se crea de lado de github archivo oculto **.env.local** el cual se le escriben l
 
 Archivo destinado a activar o desactivar ciertas funciones de la app pyday.
 
-### Build de app
+#### Build de app
 
 ![image](https://github.com/user-attachments/assets/4a9ddae0-f5cc-49d8-9a25-d60c11babc1c)
 
 Una vez en el paso de instalación de node, en este paso se ocupa los comando de la imagen para tener los archivos esenciales para poder levantar la app en ambiente de **producción**.
 
-### Copia de archivos a servidor
+#### Copia de archivos a servidor
 
 ![image](https://github.com/user-attachments/assets/5ba5df41-dbda-4a78-be68-5d26537223b1)
 
@@ -50,7 +58,7 @@ En **source** se indican los archivos y carpetas esenciales que se deben mover a
 
 En **target** se indica la carpeta o ruta del servidor donde se deben dejar los archivos.
 
-### Iniciar app en servidor
+#### Iniciar app en servidor
 
 ![image](https://github.com/user-attachments/assets/c17e5e9e-0d02-4ba1-8206-eef7e5c4867d)
 
@@ -65,7 +73,7 @@ En **script** se define la ejecución que se realiza en el lado del servidor:
 - `pm2 delete pydaydotcl || true`: elimina app _pydaydotcl_ de forma forzada.
 - `pm2 start npm --name "pydaydotcl" -- start`: Inicia la app __pydaydotcl__.
 
-### Nuevo step
+#### Nuevo step
 
 Para agregar un nuevo step respetar la estructura vista en los puntos previos, según el step, puede variar los **key** que componen el step.
 
@@ -73,13 +81,13 @@ Procurar siempre agregar la key **name** para tener el contexto de qué se ejecu
 
 Para buscar más actions visitar la siguiente [docu oficial](https://github.com/actions).
 
-## Arranque en Servidor
+### Arranque en Servidor
 
 Está configurado **PM2** para que ante cualquier cambio del código o problemas con el servidor, la aplicación se reinicie y siempre esté funcionando. Ante cualquier extensión o modificación de PM2 para un mejor uso de la app, se debe hacer en el lado del servidor.
 
 Solamente los usuarios autorizados y con los permisos necesarios pueden modificar la configuración de PM2.
 
-## Consideraciones lado Servidor
+### Consideraciones lado Servidor
 
 Tener en consideración que el servidor está ambientado solamente con NVM, Node v22.x y con PM2. Cualquier tecnología que se vaya a ocupar verificar que exista en el servidor sin errores con su correspondiente versión.
 
