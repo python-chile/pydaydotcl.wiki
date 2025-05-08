@@ -10,7 +10,7 @@ deploy.yml
 
 ### Ubicación
 
-./.github/workflow/deploy.yml
+__./.github/workflow/deploy.yml__
 
 ### Steps definidos en el pipeline
 
@@ -64,6 +64,14 @@ En **script** se define la ejecución que se realiza en el lado del servidor:
 - **nvm use 22**: Indica ocupar la versión node 22.
 - **pm2 delete pydaydotcl || true**: elimina app _pydaydotcl_ de forma forzada.
 - **pm2 start npm --name "pydaydotcl" -- start**: Inicia la app __pydaydotcl__.
+
+### Nuevo step
+
+Para agregar un nuevo step respetar la estructura vista en los puntos previos, según el step, puede variar los **key** que componen el step.
+
+Procurar siempre agregar la key **name** para tener el contexto de qué se ejecuta en el pipeline.
+
+Para buscar más actions visitar la siguiente [docu oficial](https://github.com/actions).
 
 ## Servidor
 
