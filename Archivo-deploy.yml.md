@@ -1,7 +1,85 @@
 # Explicación de archivo YAML CI/CD.
 
-### Nombre
+### General
+
+Se detalla temas puntuales del archivo YAML de forma simple, no se busca explicar desde cero, solamente lo esencial para agregar funcionalidades al pipeline.
+
+### Nombre archivo
+
 deploy.yml
 
 ### Ubicación
+
 ./.github/workflow/deploy.yml
+
+### Steps definidos en el pipeline
+
+#### Definición de node.
+ 
+![image](https://github.com/user-attachments/assets/d78fe06d-4ca0-4bd2-9892-e29905845e08)
+
+Esto ocurre del lado de github, lo importante es **uses** la cual define el actions que instala node. Tener en cuenta que este engloba ciertas versiones.
+
+Dentro de **with** se especifica las configuraciones respecto a node.
+
+Step obligatorio para posteriormente ocupar node en lado de github.
+
+#### Variables de entorno
+
+![image](https://github.com/user-attachments/assets/08aa6a8f-fe70-4f82-8993-c9e563460ddd)
+
+Se crea de lado de github archivo oculto **.env.local** el cual se le escriben las variables que se observan. Los valores están definidos en el apartado de **secrets & variables >> variables**.
+
+Archivo destinado a activar o desactivar ciertas funciones de la app pyday.
+
+### Build de app
+
+![image](https://github.com/user-attachments/assets/4a9ddae0-f5cc-49d8-9a25-d60c11babc1c)
+
+Una vez en el paso de instalación de node, en este paso se ocupa los comando de la imagen para tener los archivos esenciales para poder levantar la app en ambiente de **producción**.
+
+### Copia de archivos a servidor
+
+![image](https://github.com/user-attachments/assets/5ba5df41-dbda-4a78-be68-5d26537223b1)
+
+En **uses** se define el actions encargado de mover los archivos hacia el servidor a través de **SSH**.
+
+En este caso se ocupan secrets creadas en apartado **secrets & variables >> secrets**.
+
+En **source** se indican los archivos y carpetas esenciales que se deben mover al servidor para que se pueda arrancar la app.
+
+En **target** se indica la carpeta o ruta del servidor donde se deben dejar los archivos.
+
+### Iniciar app en servidor
+
+![image](https://github.com/user-attachments/assets/c17e5e9e-0d02-4ba1-8206-eef7e5c4867d)
+
+Se define actions para ocupar SSH.
+
+Las variables mismo caso que el anterior, son secrets.
+
+En **script** se define la ejecución que se realiza en el lado del servidor:
+
+- **export NVM_DIR="$HOME/.nvm" & source "$NVM_DIR/nvm.sh"**: Exporta variable y recarga la shell actual para poder ocupar nvm.
+- **nvm use 22**: Indica ocupar la versión node 22.
+- **pm2 delete pydaydotcl || true**: elimina app _pydaydotcl_ de forma forzada.
+- **pm2 start npm --name "pydaydotcl" -- start**: Inicia la app __pydaydotcl__.
+
+## Servidor
+
+Tener en consideración que el servidor está ambientado solamente con NVM, Node v22.x y con PM2.
+
+PM2 es un administrador para las aplicaciones SSR, ideal para el caso de pydaydotcl.
+
+Desde github para ejecutar comando en el servidor, se debe verificar los permisos respectivos primero.
+
+### Documentación para saber más
+- [Github actions secrets](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)
+- [Github actions general](https://docs.github.com/en/actions)
+- [Github actions variables](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/store-information-in-variables)
+
+### Para más información u observaciones.
+
+Contactar con miembros del voluntariado Python Chile, específicamente con el equipo de desarrollo.
+
+**contacto@pythonchile.cl**
